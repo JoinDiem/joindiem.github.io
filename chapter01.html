@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter 1: Productivity Expert | Diem</title>
+  <title>Chapter 1: Productivity Expert | Diem: Recovering Overachiever Diaries</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -84,14 +84,29 @@
 
     /* CHAPTER INTRO */
     .log-intro {
-      margin: 40px 0 46px;
+      margin: 40px 0 36px;
+    }
+
+    .log-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .log-subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      color: var(--text-silver);
+      font-weight: 500;
+      margin-bottom: 12px;
     }
 
     .log-meta {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
     }
 
     .log-tag {
@@ -107,80 +122,131 @@
       font-size: 0.85rem;
     }
 
-    .log-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
-      color: #fff;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .log-subtitle {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    /* BOOK SCROLL SLIDE STREAM */
-    .journey-stream {
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-      margin-bottom: 48px;
-    }
-
-    .journey-step {
+    /* HORIZONTAL SLIDE READER */
+    .reader-shell {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 20px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
+      padding: 20px;
+      margin-bottom: 48px;
     }
 
-    .journey-step:hover {
-      border-color: rgba(79, 117, 255, 0.3);
-    }
-
-    .step-top-bar {
+    .reader-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border-color);
-      background: rgba(255, 255, 255, 0.015);
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .step-number {
-      background: rgba(79, 117, 255, 0.15);
-      color: var(--accent-blue);
-      font-size: 0.75rem;
+    .slide-indicator {
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(79, 117, 255, 0.3);
+      color: var(--accent-blue);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .slide-count-label {
-      color: var(--text-muted);
+    .reader-hint {
       font-size: 0.8rem;
-      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    .step-image-container {
-      width: 100%;
+    .horizontal-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 16px;
+      border-radius: 14px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      outline: none;
+    }
+
+    .horizontal-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-frame {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
       background: #0F1424;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
     }
 
-    .step-img {
+    .slide-img {
       width: 100%;
+      max-height: 740px;
       height: auto;
-      max-height: 780px;
       object-fit: contain;
       display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .reader-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+    }
+
+    .slide-nav-btn {
+      background: var(--bg-card-hover);
+      color: #fff;
+      border: 1px solid var(--border-color);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .slide-nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: rgba(79, 117, 255, 0.14);
+    }
+
+    .slide-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(226, 232, 240, 0.22);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .dot-btn.active {
+      background: var(--accent-blue);
+      transform: scale(1.25);
     }
 
     /* CHAPTER NAVIGATION BAR */
@@ -210,11 +276,6 @@
       background: var(--bg-card-hover);
       border-color: var(--accent-blue);
       color: var(--accent-blue);
-    }
-
-    .btn-next-chapter.is-disabled {
-      opacity: 0.5;
-      pointer-events: none;
     }
 
     /* VIP CALLOUT */
@@ -280,6 +341,9 @@
     }
 
     @media (max-width: 540px) {
+      .reader-shell {
+        padding: 14px;
+      }
       .newsletter-form {
         flex-direction: column;
       }
@@ -308,128 +372,46 @@
 
     <!-- CHAPTER INTRO -->
     <div class="log-intro">
+      <h1 class="log-title">Diem: Recovering Overachiever Diaries</h1>
+      <h2 class="log-subtitle">Productivity Expert</h2>
       <div class="log-meta">
         <span class="log-tag">Chapter 1/50</span>
         <time class="log-date" datetime="2026-12-14">DECEMBER 14, 2026</time>
       </div>
-      <h1 class="log-title">Productivity Expert</h1>
-      <h2 class="log-subtitle">Diem: Recovering Overachiever Diaries</h2>
     </div>
 
-    <!-- BOOK SCROLL SLIDE STREAM -->
-    <div class="journey-stream">
+    <!-- HORIZONTAL BOOK SLIDE READER -->
+    <section class="reader-shell" aria-label="Chapter 1 horizontal photo slides">
+      <div class="reader-topbar">
+        <span class="slide-indicator" id="slide-indicator">Slide 1 of 10</span>
+        <span class="reader-hint">Swipe or scroll horizontally · Use ← / → keys</span>
+      </div>
 
-      <!-- SLIDE 01 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">01</span>
-          <span class="slide-count-label">Slide 1 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide01.png" alt="Chapter 1: Productivity Expert — Slide 1" class="step-img">
-        </div>
-      </article>
+      <div class="horizontal-track" id="horizontal-track" tabindex="0">
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide01.png" alt="Chapter 1: Productivity Expert — Slide 1" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide02.png" alt="Chapter 1: Productivity Expert — Slide 2" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide03.png" alt="Chapter 1: Productivity Expert — Slide 3" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide04.png" alt="Chapter 1: Productivity Expert — Slide 4" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide05.png" alt="Chapter 1: Productivity Expert — Slide 5" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide06.png" alt="Chapter 1: Productivity Expert — Slide 6" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide07.png" alt="Chapter 1: Productivity Expert — Slide 7" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide08.png" alt="Chapter 1: Productivity Expert — Slide 8" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide09.png" alt="Chapter 1: Productivity Expert — Slide 9" class="slide-img"></div>
+        <div class="slide-frame"><img src="assets/images/Chapter01Draft04Slide10.png" alt="Chapter 1: Productivity Expert — Slide 10" class="slide-img"></div>
+      </div>
 
-      <!-- SLIDE 02 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">02</span>
-          <span class="slide-count-label">Slide 2 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide02.png" alt="Chapter 1: Productivity Expert — Slide 2" class="step-img">
-        </div>
-      </article>
+      <div class="reader-controls">
+        <button type="button" class="slide-nav-btn" id="prev-slide-btn" onclick="stepSlide(-1)">
+          <i class="ph ph-caret-left"></i> Prev
+        </button>
 
-      <!-- SLIDE 03 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">03</span>
-          <span class="slide-count-label">Slide 3 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide03.png" alt="Chapter 1: Productivity Expert — Slide 3" class="step-img">
-        </div>
-      </article>
+        <div class="dots-row" id="dots-row" aria-label="Jump to slide"></div>
 
-      <!-- SLIDE 04 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">04</span>
-          <span class="slide-count-label">Slide 4 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide04.png" alt="Chapter 1: Productivity Expert — Slide 4" class="step-img">
-        </div>
-      </article>
-
-      <!-- SLIDE 05 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">05</span>
-          <span class="slide-count-label">Slide 5 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide05.png" alt="Chapter 1: Productivity Expert — Slide 5" class="step-img">
-        </div>
-      </article>
-
-      <!-- SLIDE 06 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">06</span>
-          <span class="slide-count-label">Slide 6 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide06.png" alt="Chapter 1: Productivity Expert — Slide 6" class="step-img">
-        </div>
-      </article>
-
-      <!-- SLIDE 07 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">07</span>
-          <span class="slide-count-label">Slide 7 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide07.png" alt="Chapter 1: Productivity Expert — Slide 7" class="step-img">
-        </div>
-      </article>
-
-      <!-- SLIDE 08 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">08</span>
-          <span class="slide-count-label">Slide 8 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide08.png" alt="Chapter 1: Productivity Expert — Slide 8" class="step-img">
-        </div>
-      </article>
-
-      <!-- SLIDE 09 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">09</span>
-          <span class="slide-count-label">Slide 9 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide09.png" alt="Chapter 1: Productivity Expert — Slide 9" class="step-img">
-        </div>
-      </article>
-
-      <!-- SLIDE 10 -->
-      <article class="journey-step">
-        <div class="step-top-bar">
-          <span class="step-number">10</span>
-          <span class="slide-count-label">Slide 10 of 10</span>
-        </div>
-        <div class="step-image-container">
-          <img src="assets/images/Chapter01Draft04Slide10.png" alt="Chapter 1: Productivity Expert — Slide 10" class="step-img">
-        </div>
-      </article>
-
-    </div>
+        <button type="button" class="slide-nav-btn" id="next-slide-btn" onclick="stepSlide(1)">
+          Next <i class="ph ph-caret-right"></i>
+        </button>
+      </div>
+    </section>
 
     <!-- NEXT CHAPTER NAVIGATION -->
     <nav class="chapter-nav-bar" aria-label="Chapter navigation">
@@ -453,6 +435,79 @@
       <p>© 2026 Diem. Built in public with zero guilt.</p>
     </footer>
   </div>
+
+  <script>
+    const track = document.getElementById('horizontal-track');
+    const frames = Array.from(track.querySelectorAll('.slide-frame'));
+    const indicator = document.getElementById('slide-indicator');
+    const prevBtn = document.getElementById('prev-slide-btn');
+    const nextBtn = document.getElementById('next-slide-btn');
+    const dotsRow = document.getElementById('dots-row');
+    const totalSlides = frames.length;
+    let activeIndex = 0;
+
+    function buildDots() {
+      dotsRow.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot-btn' + (i === activeIndex ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.onclick = () => goToSlide(i);
+        dotsRow.appendChild(dot);
+      }
+    }
+
+    function syncUI(index) {
+      activeIndex = Math.max(0, Math.min(totalSlides - 1, index));
+      indicator.textContent = `Slide ${activeIndex + 1} of ${totalSlides}`;
+      prevBtn.disabled = activeIndex === 0;
+      nextBtn.disabled = activeIndex === totalSlides - 1;
+      Array.from(dotsRow.children).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
+      });
+    }
+
+    function goToSlide(index) {
+      const clamped = Math.max(0, Math.min(totalSlides - 1, index));
+      const targetFrame = frames[clamped];
+      track.scrollTo({
+        left: targetFrame.offsetLeft - track.offsetLeft,
+        behavior: 'smooth'
+      });
+      syncUI(clamped);
+    }
+
+    function stepSlide(delta) {
+      goToSlide(activeIndex + delta);
+    }
+
+    // Update active slide indicator & dots smoothly during touch swipe or horizontal scroll
+    let scrollTimer;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const slideWidth = track.clientWidth + 16;
+        const nearest = Math.round(track.scrollLeft / slideWidth);
+        syncUI(nearest);
+      }, 60);
+    }, { passive: true });
+
+    // Support Left / Right arrow keys on desktop
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepSlide(-1);
+      }
+    });
+
+    buildDots();
+    syncUI(0);
+  </script>
 
 </body>
 </html>
