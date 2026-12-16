@@ -202,14 +202,6 @@
       padding-bottom: 20px;
     }
 
-    .manga-badge {
-      color: var(--accent-green);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
     .manga-title {
       font-family: 'Playfair Display', serif;
       font-size: 2rem;
@@ -365,7 +357,6 @@
     <!-- SERIES HUB SECTION -->
     <main class="manga-hub">
       <div class="manga-header">
-        <span class="manga-badge">Chapters</span>
         <h2 class="manga-title">Diem: Recovering Overachiever Diaries</h2>
       </div>
 
@@ -395,32 +386,4 @@
         </div>
       </div>
 
-      <button id="toggle-chapters-btn" class="expand-btn" onclick="toggleChapters()">
-        <span>Show All Chapters</span> <i class="ph ph-caret-down" id="toggle-icon"></i>
-      </button>
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-      <p>© 2026 Diem. Built in public with zero guilt.</p>
-    </footer>
-  </div>
-
-  <script>
-    function toggleChapters() {
-      const hiddenDiv = document.getElementById('hidden-chapters');
-      const btn = document.getElementById('toggle-chapters-btn');
-      const icon = document.getElementById('toggle-icon');
-
-      hiddenDiv.classList.toggle('visible');
-
-      if (hiddenDiv.classList.contains('visible')) {
-        btn.innerHTML = '<span>Show Less</span> <i class="ph ph-caret-up" id="toggle-icon"></i>';
-      } else {
-        btn.innerHTML = '<span>Show All Chapters</span> <i class="ph ph-caret-down" id="toggle-icon"></i>';
-      }
-    }
-  </script>
-
-</body>
-</html>
+      <button id="toggle-chapters
