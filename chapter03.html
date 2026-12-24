@@ -265,33 +265,7 @@
       font-size: 1rem;
     }
 
-    .newsletter-form {
-      display: flex;
-      gap: 10px;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .newsletter-form input {
-      flex: 1;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-      width: 100%;
-    }
-
-    .newsletter-form input:focus {
-      border-color: var(--accent-blue);
-    }
-
     @media (max-width: 540px) {
-      .newsletter-form {
-        flex-direction: column;
-      }
       .btn-primary {
         width: 100%;
         justify-content: center;
@@ -356,10 +330,9 @@
     <div class="log-cta-box" id="vip-signup">
       <h3>Want to build Diem with us?</h3>
       <p>Join the VIP Beta list to follow the journey, test early builds, and earn community points.</p>
-      <form class="newsletter-form" action="https://joindiem.kit.com/vip" method="GET" target="_blank">
-        <input type="email" placeholder="Your email address" required>
-        <button type="submit" class="btn-primary">Join VIP Beta</button>
-      </form>
+      <a href="https://joindiem.kit.com/vip" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        <i class="ph ph-rocket-launch"></i> Join VIP Beta
+      </a>
     </div>
 
     <!-- FOOTER -->
