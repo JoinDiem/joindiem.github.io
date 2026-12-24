@@ -1,1 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3: Coming Soon | Diem: Recovering Overachiever Diaries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    :root {
+      --bg-main: #0B0C0E;
+      --bg-card: #13151B;
+      --bg-card-hover: #1A1D26;
+      --accent-blue: #4F75FF;
+      --accent-blue-hover: #3B5DDF;
+      --accent-green: #10B981;
+      --text-silver: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border-color: rgba(226, 232, 240, 0.1);
+    }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-silver);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 30px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .brand-logo span {
+      color: var(--accent-blue);
+    }
+
+    .back-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .back-nav:hover {
+      color: var(--accent-blue);
+    }
+
+    /* CHAPTER INTRO */
+    .log-intro {
+      margin: 40px 0 32px;
+    }
+
+    .log-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .log-subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      color: var(--text-silver);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .log-tag {
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .log-date {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* COMING SOON CARD */
+    .coming-soon-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px 30px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(79, 117, 255, 0.12);
+      border: 1px solid rgba(79, 117, 255, 0.3);
+      color: var(--accent-blue);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .coming-soon-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .coming-soon-card p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 26px;
+      font-size: 1rem;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-hover);
+      color: var(--text-silver);
+      border: 1px solid var(--border-color);
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    /* CHAPTER NAVIGATION BAR */
+    .chapter-nav-bar {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .btn-chapter-nav {
+      background: var(--bg-card);
+      color: #fff;
+      border: 1px solid var(--border-color);
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-chapter-nav:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* VIP CALLOUT */
+    .log-cta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .log-cta-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .log-cta-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    @media (max-width: 540px) {
+      .newsletter-form {
+        flex-direction: column;
+      }
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 40px 0;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <a href="index.html" class="brand-logo"><span>◆</span> Diem</a>
+      <a href="index.html" class="back-nav"><i class="ph ph-arrow-left"></i> Back to Homepage</a>
+    </header>
+
+    <!-- CHAPTER INTRO -->
+    <div class="log-intro">
+      <h1 class="log-title">Diem: Recovering Overachiever Diaries</h1>
+      <h2 class="log-subtitle">Coming Soon</h2>
+      <div class="log-meta">
+        <span class="log-tag">Chapter 3/50</span>
+        <span class="log-date">IN THE WORKS</span>
+      </div>
+    </div>
+
+    <!-- COMING SOON SECTION -->
+    <section class="coming-soon-card" aria-label="Chapter 3 coming soon">
+      <div class="status-pill">
+        <i class="ph ph-hourglass-high"></i> Coming Soon
+      </div>
+      <h3>Chapter 3 is on the way</h3>
+      <p>
+        We're putting the finishing touches on the next diary entry and building Diem in public. Follow along on TikTok for fresh drops, behind-the-scenes updates, and community polls—or join the VIP Beta list for early access.
+      </p>
+      <div class="action-row">
+        <a href="https://www.tiktok.com/@joindiem" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          <i class="ph ph-tiktok-logo"></i> Follow on TikTok (@joindiem)
+        </a>
+        <a href="#vip-signup" class="btn-secondary">
+          <i class="ph ph-sparkle"></i> Join VIP Beta
+        </a>
+      </div>
+    </section>
+
+    <!-- PREVIOUS CHAPTER NAVIGATION -->
+    <nav class="chapter-nav-bar" aria-label="Chapter navigation">
+      <a href="chapter02.html" class="btn-chapter-nav">
+        <i class="ph ph-arrow-left"></i> Back to Chapter 2
+      </a>
+    </nav>
+
+    <!-- VIP CALLOUT -->
+    <div class="log-cta-box" id="vip-signup">
+      <h3>Want to build Diem with us?</h3>
+      <p>Join the VIP Beta list to follow the journey, test early builds, and earn community points.</p>
+      <form class="newsletter-form" action="https://joindiem.kit.com/vip" method="GET" target="_blank">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn-primary">Join VIP Beta</button>
+      </form>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Diem. Built in public with zero guilt.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
