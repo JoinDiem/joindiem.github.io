@@ -21,10 +21,16 @@
       --border-color: rgba(226, 232, 240, 0.1);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -271,7 +277,7 @@
       display: none;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-top: 12px;
     }
 
     .hidden-chapters.visible {
@@ -355,7 +361,7 @@
     </section>
 
     <!-- SERIES HUB SECTION -->
-    <main class="manga-hub">
+    <main class="manga-hub" id="diaries">
       <div class="manga-header">
         <h2 class="manga-title">Diem: Recovering Overachiever Diaries</h2>
       </div>
@@ -365,6 +371,15 @@
       </p>
 
       <div class="chapters-list-container">
+        <!-- LATEST CHAPTER FIRST: CHAPTER 2 -->
+        <a href="chapter02.html" class="chapter-item">
+          <div class="chapter-info">
+            <span class="chapter-number">Chapter 2</span>
+            <span class="chapter-name">A Win is a Win</span>
+          </div>
+          <span class="chapter-date">December 23, 2026</span>
+        </a>
+
         <!-- CHAPTER 1 -->
         <a href="chapter01.html" class="chapter-item">
           <div class="chapter-info">
@@ -376,9 +391,9 @@
 
         <!-- EXPANDABLE CHAPTERS -->
         <div id="hidden-chapters" class="hidden-chapters">
-          <a href="#" class="chapter-item" style="opacity: 0.6; pointer-events: none;">
+          <a href="#" class="chapter-item" style="opacity: 0.6; pointer-events: none;" aria-disabled="true">
             <div class="chapter-info">
-              <span class="chapter-number">Chapter 2</span>
+              <span class="chapter-number">Chapter 3</span>
               <span class="chapter-name">Coming Soon...</span>
             </div>
             <span class="chapter-date">TBD</span>
@@ -386,4 +401,31 @@
         </div>
       </div>
 
-      <button id="toggle-chapters
+      <button type="button" id="toggle-chapters" class="expand-btn" aria-expanded="false" aria-controls="hidden-chapters">
+        <i class="ph ph-caret-down" id="toggle-icon"></i>
+        <span id="toggle-label">Show Upcoming Chapters</span>
+      </button>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Diem. Built in public with zero guilt.</p>
+    </footer>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-chapters');
+    const hiddenChapters = document.getElementById('hidden-chapters');
+    const toggleIcon = document.getElementById('toggle-icon');
+    const toggleLabel = document.getElementById('toggle-label');
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = hiddenChapters.classList.toggle('visible');
+      toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+      toggleLabel.textContent = isExpanded ? 'Hide Upcoming Chapters' : 'Show Upcoming Chapters';
+      toggleIcon.className = isExpanded ? 'ph ph-caret-up' : 'ph ph-caret-down';
+    });
+  </script>
+
+</body>
+</html>
